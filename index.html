@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> عيلة ابو فريد 👨🏻‍👩🏻‍👧🏻‍👦🏻👨🏻‍👩🏻‍👧🏻‍👦🏻👨🏻‍👩🏻‍👧🏻‍👦🏻</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+    @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    @keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(-600px) rotate(360deg);opacity:0}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes typewriter{from{width:0}to{width:100%}}
+    @keyframes blink{50%{border-color:transparent}}
+    @keyframes heartPop{0%{transform:scale(0) rotate(-20deg);opacity:0}60%{transform:scale(1.3) rotate(5deg)}100%{transform:scale(1) rotate(0deg);opacity:1}}
+    @keyframes confettiFall{0%{transform:translateY(-10px) rotate(0deg);opacity:1}100%{transform:translateY(500px) rotate(720deg);opacity:0}}
+    @keyframes envelopeOpen{0%{transform:rotateX(0deg)}100%{transform:rotateX(-180deg)}}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes wiggle{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+    @keyframes bgFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(20px,-15px) scale(1.05)}66%{transform:translate(-15px,10px) scale(0.95)}}
+
+    .app{
+      background:linear-gradient(135deg,#ff9de2,#ff6eb4,#a78bfa,#60a5fa,#34d399,#fbbf24,#f87171,#ff9de2);
+      background-size:400% 400%;
+      animation:gradientShift 8s ease infinite;
+      min-height:100vh;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:1.5rem 1rem 2rem;
+      position:relative;overflow:hidden;
+    }
+    .bg-shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .bg-shape{position:absolute;font-size:28px;animation:bgFloat 6s ease-in-out infinite;opacity:0.25}
+    .page{display:none;flex-direction:column;align-items:center;text-align:center;gap:16px;position:relative;z-index:2;width:100%;max-width:340px;animation:fadeInUp 0.5s ease}
+    .page.active{display:flex}
+    .card{background:rgba(255,255,255,0.92);border-radius:20px;padding:1.5rem 1.25rem;width:100%;box-shadow:0 4px 24px rgba(0,0,0,0.12)}
+    .title{font-size:20px;font-weight:500;color:#4a1b50;line-height:1.4}
+    .subtitle{font-size:14px;color:#7c3a8a;line-height:1.6}
+    .btn-main{background:linear-gradient(135deg,#f472b6,#a78bfa);color:white;border:none;padding:14px 32px;border-radius:50px;font-size:15px;font-weight:500;cursor:pointer;transition:transform 0.15s;width:100%;max-width:260px}
+    .btn-main:hover{transform:scale(1.04)}
+    .btn-main:active{transform:scale(0.97)}
+    .btn-sec{background:rgba(255,255,255,0.7);color:#7c3a8a;border:1.5px solid #e879f9;padding:12px 28px;border-radius:50px;font-size:14px;cursor:pointer;transition:all 0.15s;width:100%;max-width:260px}
+    .btn-sec:hover{background:rgba(255,255,255,0.9)}
+    .emoji-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+    .emoji-btn{background:rgba(255,255,255,0.85);border:2px solid transparent;border-radius:16px;padding:14px 8px;font-size:32px;cursor:pointer;transition:all 0.2s;display:flex;flex-direction:column;align-items:center;gap:4px}
+    .emoji-btn span{font-size:12px;color:#7c3a8a;font-weight:500}
+    .emoji-btn:hover{border-color:#f472b6;transform:scale(1.05)}
+    .emoji-btn.selected{border-color:#a78bfa;background:rgba(167,139,250,0.2)}
+    .mood-response{background:rgba(255,255,255,0.9);border-radius:14px;padding:12px 16px;font-size:13px;color:#4a1b50;line-height:1.6;animation:slideDown 0.4s ease}
+    .game-area{background:rgba(255,255,255,0.15);border-radius:16px;height:220px;position:relative;overflow:hidden;width:100%;cursor:pointer;border:2px dashed rgba(255,255,255,0.5)}
+    .heart-target{position:absolute;font-size:30px;cursor:pointer;animation:floatUp linear forwards;user-select:none;transition:transform 0.1s}
+    .heart-target:hover{transform:scale(1.3)}
+    .score-display{font-size:28px;font-weight:500;color:#4a1b50}
+    .score-label{font-size:13px;color:#7c3a8a}
+    .typewriter-wrap{overflow:hidden;display:inline-block}
+    .typewriter{font-size:17px;font-weight:500;color:#4a1b50;white-space:nowrap;overflow:hidden;border-right:2px solid #f472b6;animation:typewriter 3s steps(50) forwards, blink 0.7s infinite;display:inline-block;max-width:280px}
+    .confetti-container{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+    .sticker-rain{position:absolute;font-size:22px;animation:floatUp linear forwards;pointer-events:none}
+    .progress-dots{display:flex;gap:8px;margin-top:8px}
+    .dot{font-size:14px;opacity:0.4;transition:all 0.3s;cursor:default}
+    .dot.active-dot{opacity:1;transform:scale(1.3)}
+    .envelope-container{display:flex;flex-direction:column;align-items:center;cursor:pointer;gap:8px}
+    .envelope{font-size:64px;transition:transform 0.3s;display:inline-block}
+    .envelope:hover{transform:scale(1.1) rotate(-5deg)}
+    .letter-content{background:rgba(255,255,255,0.95);border-radius:16px;padding:1.25rem;font-size:14px;color:#4a1b50;line-height:1.8;text-align:right;direction:rtl;animation:slideDown 0.5s ease;border:2px solid #f9a8d4}
+    .big-name{font-size:36px;font-weight:500;color:#4a1b50;background:rgba(255,255,255,0.9);padding:8px 24px;border-radius:50px;margin-bottom:4px}
+    .confession-text{font-size:16px;color:#4a1b50;line-height:1.8;animation:slideDown 0.4s ease}
+    .yes-btn{background:linear-gradient(135deg,#f472b6,#a78bfa);color:white;border:none;padding:16px 40px;border-radius:50px;font-size:17px;font-weight:500;cursor:pointer;transition:all 0.15s;animation:pulse 1.5s ease-in-out infinite}
+    .no-btn{background:rgba(255,255,255,0.7);color:#9ca3af;border:1px solid #e5e7eb;padding:12px 28px;border-radius:50px;font-size:14px;cursor:pointer;position:relative;transition:all 0.2s}
+    .celebrate-title{font-size:22px;font-weight:500;color:#4a1b50;animation:heartPop 0.5s ease}
+    .game-fail{background:rgba(255,255,255,0.9);border-radius:14px;padding:12px;font-size:13px;color:#7c3a8a}
+  </style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <div class="bg-shapes" id="bgShapes"></div>
+  <div class="confetti-container" id="confettiBox"></div>
+
+  <div id="p1" class="page active">
+    <div class="big-name"> عيلة ابو فريد 🥺❤️</div>
+    <div class="card">
+      <div id="tw1" style="min-height:56px;display:flex;align-items:center;justify-content:center"></div>
+      <div style="margin-top:4px;font-size:18px">👀✨</div>
+    </div>
+    <button class="btn-main" onclick="goTo(2)">جاهزين ؟؟؟؟؟ 👀</button>
+    <div class="progress-dots" id="dots1"></div>
+  </div>
+
+  <div id="p2" class="page">
+    <div class="card">
+      <div class="title">قبل ما نبدأ..</div>
+      <div class="subtitle" style="margin:8px 0">احكولي كيف مزاجكم ؟؟</div>
+      <div class="emoji-grid">
+        <button class="emoji-btn" onclick="pickMood(this,'ول عليكم! اصحو وصحصحو معي بلا زناخة هسا، ورانا شغل! 😂')"><div>😴</div><span>نعسانين</span></button>
+        <button class="emoji-btn" onclick="pickMood(this,'يا رب دايماً رايقين.. بس استنو شوي لتشوفو شو مخبيتلكم 😉')"><div>😊</div><span>رايقين</span></button>
+        <button class="emoji-btn" onclick="pickMood(this,'زهقانين؟ طب هسا لتكيفو , اكبسو كملو! 🚀')"><div>🥱</div><span>زهقانين</span></button>
+        <button class="emoji-btn" onclick="pickMood(this,'يدوم هالمزاج يا رب.. شكلكم حاسين باللي جاي؟ 🙈')"><div>🥰</div><span>مبسوطين</span></button>
+      </div>
+      <div id="moodReply" style="margin-top:10px;display:none"></div>
+    </div>
+    <button class="btn-main" id="moodNextBtn" style="display:none;opacity:0;transition:opacity 0.3s" onclick="goTo(3)">يلا كملو.. 💫</button>
+    <div class="progress-dots" id="dots2"></div>
+  </div>
+
+  <div id="p3" class="page">
+    <div class="card">
+      <div class="title">اثبتولي حالكم! 💪</div>
+      <div class="subtitle" style="margin:6px 0 12px">طيرتلكم ايموجيات امسكو 5 منها قبل ما يهربو لفوق , اكبسو مرتين على الايموجيات ! 🎈</div>
+      <div style="display:flex;justify-content:center;align-items:baseline;gap:8px;margin-bottom:10px">
+        <span class="score-display" id="gameScore">0</span>
+        <span class="score-label">/ 5</span>
+      </div>
+      <div class="game-area" id="gameArea">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.5;font-size:13px;color:#7c3a8a" id="gameHint">اكبسو ! 💕</div>
+      </div>
+      <div id="gameFail" class="game-fail" style="display:none;margin-top:10px"></div>
+    </div>
+    <div class="progress-dots" id="dots3"></div>
+  </div>
+
+  <div id="p4" class="page">
+    <div class="card">
+      <div class="title">سامعيني منيح؟ 🤫</div>
+      <div class="subtitle" style="margin:8px 0">بما إنكم شاطرين ولقطتو الايموجيات .. بدي أحكيلكم شغلة </div>
+      <div style="font-size:32px;margin:8px 0">🤝</div>
+    </div>
+    <button class="btn-main" id="promiseBtn" onclick="handlePromise()">يلا عاد احكي 😂😂 </button>
+    <div class="progress-dots" id="dots4"></div>
+  </div>
+
+  <div id="p5" class="page">
+    <div class="card">
+      <div class="title" style="margin-bottom:8px">بصراحة..</div>
+      <div id="confessionText" style="min-height:80px;font-size:15px;color:#4a1b50;line-height:1.8;direction:rtl"></div>
+      <div id="stickerRow" style="font-size:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:8px;min-height:36px"></div>
+    </div>
+    <button class="btn-main" id="confNextBtn" style="display:none;opacity:0;transition:opacity 0.3s" onclick="goTo(6)">وهلأ دوركم .. 💬</button>
+    <div class="progress-dots" id="dots5"></div>
+  </div>
+
+  <div id="p6" class="page">
+    <div class="card">
+      <div class="title">وهسا إجا دوركم.. 💭</div>
+      <div class="subtitle" style="margin:8px 0">بتحبوني ولا لأ؟<br><small>( فكرو منيح قبل ما تجاوبو ولا تحاولو تكبسو على ال لا 😉)</small></div>
+      <div style="font-size:36px;margin:8px 0;animation:pulse 1.5s infinite">🫀</div>
+    </div>
+    <button class="yes-btn" id="yesBtn" onmouseover="growYes()" onclick="doYes()">أه طبعاً 💗</button>
+    <button class="no-btn" id="noBtn" onmouseover="runAway()" ontouchstart="runAway()">لأ 🙄</button>
+    <div id="noGone" style="display:none;font-size:12px;color:rgba(255,255,255,0.9);margin-top:-4px">أصلاً ما في خيار لأ بالسيستم 😂</div>
+    <div class="progress-dots" id="dots6"></div>
+  </div>
+
+  <div id="p7" class="page">
+    <div class="card">
+      <div class="celebrate-title">حبايب عيونيييي 🥺💞</div>
+      <div style="font-size:36px;margin:8px 0">🎉🎊✨</div>
+      <div class="subtitle" style="font-size:14px;direction:rtl;color:#4a1b50">بحبكم نفر نفر  يلا كملو  🥺🥺🥺</div>
+      <div style="font-size:28px;margin-top:8px;animation:wiggle 0.5s ease infinite">💃🕺</div>
+    </div>
+    <button class="btn-main" onclick="goTo(8)">في رسالة الكم  💌</button>
+    <div class="progress-dots" id="dots7"></div>
+  </div>
+
+  <div id="p8" class="page">
+    <div class="big-name" style="font-size:22px">لـ عيلة ابو فريد  💌</div>
+    <div id="envelopeWrap" class="envelope-container" onclick="openEnvelope()">
+      <div class="envelope" id="envIcon">💌</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.9)">اكبسو لتفتح الرسالة</div>
+    </div>
+    <div id="letterContent" style="display:none;width:100%">
+      <div class="letter-content">
+        صح جننتكم ، بس معلش اتحملوني ، كل عام وانتو بألف خير وينعاد علينا وعليكم بالصحة و العافية ونضل ملتمين وحوالين بعض 🥺❤️<br><br>
+        <span style="font-weight:500; display:block; text-align:center;">مواهه مواههه 😘</span>
+      </div>
+      <button class="btn-main" style="margin-top:12px" onclick="finalFireworks()">احتفلو  معي 🎆</button>
+    </div>
+    <div class="progress-dots" id="dots8"></div>
+  </div>
+</div>
+
+<script>
+const PAGES = 8;
+const DOT_IDS = ['dots1','dots2','dots3','dots4','dots5','dots6','dots7','dots8'];
+const STICKERS = ['🌸','💕','🥰','✨','💝','🦋','🌹','💫','🎀','💖','🌷','💗'];
+const BG_EMOJIS = ['💕','🌸','✨','🦋','💫','🌹','💗','🎀','🌷','💖','⭐','🌟'];
+
+let currentPage = 1;
+let gameScore = 0;
+let gameActive = false;
+let gameInterval = null;
+let noCount = 0;
+let yesBigness = 1;
+let promiseMoved = 0;
+
+function makeDots(id, active) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = '';
+  for (let i = 1; i <= PAGES; i++) {
+    const d = document.createElement('span');
+    d.className = 'dot' + (i === active ? ' active-dot' : '');
+    d.textContent = i === active ? '💗' : '🤍';
+    el.appendChild(d);
+  }
+}
+
+function goTo(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  currentPage = n;
+  const pg = document.getElementById('p' + n);
+  if (pg) pg.classList.add('active');
+  DOT_IDS.forEach((id, i) => makeDots(id, n));
+  if (n === 1) startTypewriter();
+  if (n === 3) startGame();
+  if (n === 5) startConfession();
+  if (n === 7) bigCelebration();
+}
+
+function initBgShapes() {
+  const c = document.getElementById('bgShapes');
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement('div');
+    s.className = 'bg-shape';
+    s.textContent = BG_EMOJIS[i % BG_EMOJIS.length];
+    s.style.left = (5 + Math.random() * 85) + '%';
+    s.style.top = (5 + Math.random() * 85) + '%';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.animationDuration = (5 + Math.random() * 5) + 's';
+    s.style.fontSize = (18 + Math.random() * 20) + 'px';
+    c.appendChild(s);
+  }
+}
+
+function startTypewriter() {
+  const el = document.getElementById('tw1');
+  if (!el) return;
+  const text = 'أهلاً يا عائله ابو فريد .. عيدكم مبارك 🎊 👀';
+  el.innerHTML = '';
+  let i = 0;
+  const p = document.createElement('div');
+  p.style.cssText = 'font-size:16px;font-weight:500;color:#4a1b50;direction:rtl;line-height:1.6;min-height:50px';
+  el.appendChild(p);
+  const interval = setInterval(() => {
+    if (i < text.length) { p.textContent += text[i++]; }
+    else clearInterval(interval);
+  }, 60);
+}
+
+function pickMood(btn, reply) {
+  document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const r = document.getElementById('moodReply');
+  r.innerHTML = '<div class="mood-response">' + reply + '</div>';
+  r.style.display = 'block';
+  const nb = document.getElementById('moodNextBtn');
+  nb.style.display = 'block';
+  setTimeout(() => { nb.style.opacity = '1'; }, 50);
+}
+
+function startGame() {
+  gameScore = 0;
+  gameActive = true;
+  document.getElementById('gameScore').textContent = '0';
+  document.getElementById('gameFail').style.display = 'none';
+  document.getElementById('gameHint').style.display = 'none';
+  const area = document.getElementById('gameArea');
+  area.querySelectorAll('.heart-target').forEach(h => h.remove());
+  spawnHeart();
+  gameInterval = setInterval(() => { if (gameActive) spawnHeart(); }, 1100);
+}
+
+function spawnHeart() {
+  const area = document.getElementById('gameArea');
+  if (!area || !gameActive) return;
+  const h = document.createElement('div');
+  h.className = 'heart-target';
+  h.textContent = STICKERS[Math.floor(Math.random() * 6)];
+  const aW = area.offsetWidth || 280;
+  h.style.left = (10 + Math.random() * (aW - 60)) + 'px';
+  h.style.bottom = '0px';
+  
+  // تم إبطاء السرعة هنا (بين 4.5 إلى 7 ثوانٍ) عشان تلحق تنمسك بسهولة
+  const dur = 4.5 + Math.random() * 2.5; 
+  h.style.animationDuration = dur + 's';
+  
+  h.onclick = (e) => {
+    e.stopPropagation();
+    if (!gameActive) return;
+    h.remove();
+    gameScore++;
+    document.getElementById('gameScore').textContent = gameScore;
+    spawnStickerAt(e.clientX, e.clientY);
+    if (gameScore >= 5) {
+      gameActive = false;
+      clearInterval(gameInterval);
+      area.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:40px;flex-direction:column;gap:8px"><div>🎉</div><div style="font-size:14px;color:#4a1b50;font-weight:500">شاطرين </div></div>';
+      setTimeout(() => goTo(4), 1200);
+    }
+  };
+  area.appendChild(h);
+  setTimeout(() => {
+    if (h.parentNode) {
+      h.remove();
+      if (gameActive && gameScore < 5) {
+        const fail = document.getElementById('gameFail');
+        fail.textContent = 'ول عليكم! ولا قلب مسكتو؟ يعطيكم العافية.. عيدوها وجربو كمان مرة 😂';
+        fail.style.display = 'block';
+        setTimeout(() => { fail.style.display = 'none'; }, 2000);
+      }
+    }
+  }, (dur + 0.1) * 1000);
+}
+
+function spawnStickerAt(x, y) {
+  const s = document.createElement('div');
+  s.textContent = STICKERS[Math.floor(Math.random() * STICKERS.length)];
+  s.style.cssText = 'position:fixed;left:'+x+'px;top:'+y+'px;font-size:24px;pointer-events:none;z-index:999;animation:floatUp 0.8s ease forwards';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 900);
+}
+
+function handlePromise() {
+  const btn = document.getElementById('promiseBtn');
+  if (promiseMoved < 3) {
+    promiseMoved++;
+    const moves = [
+      'transform:translateX(60px)', 'transform:translateX(-50px) translateY(-20px)',
+      'transform:translateX(30px) translateY(20px)'
+    ];
+    btn.style.cssText += ';' + moves[promiseMoved - 1] + ';transition:transform 0.3s';
+    if (promiseMoved === 3) {
+      setTimeout(() => {
+        btn.style.transform = 'none';
+        btn.textContent = 'يلا خلصينا 😂 ';
+        btn.onclick = () => goTo(5);
+      }, 500);
+    }
+  } else {
+    goTo(5);
+  }
+}
+
+function startConfession() {
+  const el = document.getElementById('confessionText');
+  const full = 'بصراحة.. ومن غير لف ودوران، وبكل اللغات وبكل اللهجات.. بحبكم ! 🙈❤️';
+  el.textContent = '';
+  el.style.direction = 'rtl';
+  let i = 0;
+  const interval = setInterval(() => {
+    if (i < full.length) {
+      el.textContent += full[i++];
+    } else {
+      clearInterval(interval);
+      rainStickers();
+      const nb = document.getElementById('confNextBtn');
+      nb.style.display = 'block';
+      setTimeout(() => nb.style.opacity = '1', 50);
+    }
+  }, 55);
+}
+
+function rainStickers() {
+  const row = document.getElementById('stickerRow');
+  const s = ['🌸','💕','🥰','✨','💝','🦋','🌹','💫','🎀','💖'];
+  s.forEach((st, i) => {
+    setTimeout(() => {
+      const span = document.createElement('span');
+      span.textContent = st;
+      span.style.animation = 'heartPop 0.6s ease forwards';
+      row.appendChild(span);
+    }, i * 120);
+  });
+}
+
+let yesBtnScale = 1;
+function growYes() {
+  if (yesBtnScale < 1.4) {
+    yesBtnScale += 0.06;
+    const btn = document.getElementById('yesBtn');
+    btn.style.transform = 'scale(' + yesBtnScale + ')';
+  }
+}
+
+function runAway() {
+  noCount++;
+  const btn = document.getElementById('noBtn');
+  if (noCount > 5) {
+    btn.style.display = 'none';
+    document.getElementById('noGone').style.display = 'block';
+    return;
+  }
+  const max = 80;
+  const x = (Math.random() - 0.5) * max * 2;
+  const y = (Math.random() - 0.5) * 40 * 2;
+  btn.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  btn.style.transition = 'transform 0.2s ease';
+  btn.style.opacity = Math.max(0.2, 1 - noCount * 0.15) + '';
+  if (noCount > 3) btn.style.fontSize = '10px';
+}
+
+function doYes() {
+  launchConfetti(80);
+  setTimeout(() => goTo(7), 600);
+}
+
+function bigCelebration() {
+  launchConfetti(120);
+}
+
+function launchConfetti(count) {
+  const c = document.getElementById('confettiBox');
+  const colors = ['#f472b6','#a78bfa','#60a5fa','#34d399','#fbbf24','#f87171','#fff'];
+  const shapes = ['💕','🌸','✨','💫','🎊','🎉','💗','⭐'];
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.style.cssText = 'position:absolute;pointer-events:none;';
+      if (Math.random() > 0.5) {
+        p.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+        p.style.fontSize = (14 + Math.random() * 14) + 'px';
+      } else {
+        p.style.width = (6 + Math.random() * 8) + 'px';
+        p.style.height = (6 + Math.random() * 8) + 'px';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      }
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = '-30px';
+      p.style.animation = 'confettiFall ' + (1.5 + Math.random() * 2.5) + 's linear forwards';
+      c.appendChild(p);
+      setTimeout(() => p.remove(), 4500);
+    }, i * 30);
+  }
+}
+
+function openEnvelope() {
+  const wrap = document.getElementById('envelopeWrap');
+  const letter = document.getElementById('letterContent');
+  const env = document.getElementById('envIcon');
+  env.style.animation = 'wiggle 0.4s ease';
+  setTimeout(() => {
+    env.textContent = '📬';
+    wrap.style.display = 'none';
+    letter.style.display = 'block';
+  }, 400);
+  launchConfetti(40);
+}
+
+function finalFireworks() {
+  launchConfetti(150);
+}
+
+initBgShapes();
+DOT_IDS.forEach((id, i) => makeDots(id, 1));
+startTypewriter();
+</script>
+
+</body>
+</html>
